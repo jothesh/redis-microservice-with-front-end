@@ -10,15 +10,23 @@ A small NestJS Redis microservice example.
 
 ## Configuration
 
-Copy the example environment file and set credentials for your own Redis instance:
+Set `REDIS_URL` and `REDIS_PASSWORD` in your shell or hosting platform before starting NestJS. The `.env.example` file documents the required names; this project does not automatically load a `.env` file.
+
+Linux/macOS example:
 
 ```bash
-cp .env.example .env
+export REDIS_URL=redis://localhost:6379
+export REDIS_PASSWORD=your-local-redis-password
 ```
 
-Set `REDIS_URL` and `REDIS_PASSWORD` in `.env`. Never commit the real `.env` file or share Redis credentials in source code.
+PowerShell example:
 
-For local development, load environment variables using your preferred environment loader (for example, `dotenv`) before starting NestJS. In deployment, configure the variables in your hosting platform's secret/environment settings.
+```powershell
+$env:REDIS_URL = "redis://localhost:6379"
+$env:REDIS_PASSWORD = "your-local-redis-password"
+```
+
+Never commit real credentials. In deployment, configure both values using your hosting platform's secret/environment settings.
 
 ## Install and run
 
