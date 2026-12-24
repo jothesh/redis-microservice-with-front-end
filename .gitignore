@@ -2,6 +2,11 @@
 /dist
 /node_modules
 
+# Environment secrets
+.env
+.env.*
+!.env.example
+
 # Logs
 logs
 *.log
@@ -19,15 +24,13 @@ lerna-debug.log*
 /.nyc_output
 
 # IDEs and editors
-/.idea
+.idea
 .project
 .classpath
 .c9/
 *.launch
 .settings/
 *.sublime-workspace
-
-# IDE - VSCode
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
