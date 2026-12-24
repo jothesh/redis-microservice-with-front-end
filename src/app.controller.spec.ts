@@ -8,15 +8,22 @@ describe('AppController', () => {
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
       controllers: [AppController],
-      providers: [AppService],
+      providers: [
+        {
+          provide: AppService,
+          useValue: {},
+        },
+      ],
     }).compile();
 
     appController = app.get<AppController>(AppController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+  describe('getGreetingMessage', () => {
+    it('returns a JSON greeting for the requested name', () => {
+      const result = appController.getGreetingMessage('Ada');
+
+      expect(JSON.parse(result)).toEqual({ message: 'Hello Ada' });
     });
   });
 });
