@@ -3,13 +3,25 @@ import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
+  const redisUrl = process.env.REDIS_URL;
+  const redisPassword = process.env.REDIS_PASSWORD;
+
+  if (!redisUrl || !redisPassword) {
+    throw new Error('REDIS_URL and REDIS_PASSWORD must be configured in the environment.');
+  }
+
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, {
     transport: Transport.REDIS,
     options: {
-      url: 'redis://redis-19504.c299.asia-northeast1-1.gce.cloud.redislabs.com:19504',
-      password : 'JXT7Tb4RrymslSLgCKvkiVhaXM6qoFip'
+      url: redisUrl,
+      password: redisPassword,
     },
   });
+
   await app.listen();
 }
-bootstrap();
+
+bootstrap().catch((error: unknown) => {
+  console.error('Failed to start Redis microservice:', error);
+  process.exit(1);
+});
